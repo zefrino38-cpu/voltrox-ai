@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110c">
+  <meta name="description" content="Voltrox AI — smart answers for a greener tomorrow.">
+  <title>Voltrox AI — Smart answers. Green tomorrow.</title>
+  <style>
+    :root{--bg:#07110c;--panel:#0d1912;--panel2:#102219;--green:#8cff5a;--green2:#b5ff8c;--text:#eef7ef;--muted:#9aafa0;--line:#203629;--user:#193522}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#183a25 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    button,textarea{font:inherit}
+    .wrap{max-width:1000px;margin:auto;padding:22px 18px 28px;min-height:100vh;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 24px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px}
+    .logo{width:43px;height:43px;border:1px solid #5eaa43;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#173b23,#0a160e);box-shadow:0 0 24px #76ff4820}
+    .logo svg{width:27px;height:27px}
+    .brandname{font-size:20px;font-weight:800;letter-spacing:.3px}.brandname span{color:var(--green)}
+    .tagline{font-size:11px;color:var(--muted);margin-top:3px}
+    .status{font-size:11px;color:var(--green2);border:1px solid #315c39;background:#102417;padding:7px 10px;border-radius:99px;white-space:nowrap}
+    main{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:44px}
+    .hero{text-align:center;max-width:680px;margin-bottom:28px}
+    .eyebrow{color:var(--green);font-size:11px;letter-spacing:2.3px;text-transform:uppercase;font-weight:750}
+    h1{font-size:clamp(32px,7vw,54px);line-height:1.06;letter-spacing:-1.8px;margin:13px 0 12px}
+    h1 span{color:var(--green)}
+    .sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+    .chat{width:100%;max-width:760px;border:1px solid #284333;background:linear-gradient(180deg,#0e1b13,#0a150e);border-radius:22px;overflow:hidden;box-shadow:0 18px 65px #0008}
+    .chathead{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);font-size:13px}
+    .chathead strong{font-weight:700}.mode{color:var(--muted);font-size:11px}
+    .messages{height:min(42vh,390px);min-height:250px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+    .msg{max-width:88%;padding:12px 14px;border-radius:15px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .bot{align-self:flex-start;background:#13251a;border:1px solid #294432;color:#e8f3e9;border-top-left-radius:5px}
+    .user{align-self:flex-end;background:var(--user);border:1px solid #35613e;border-top-right-radius:5px}
+    .who{display:block;font-size:10px;color:var(--green2);font-weight:750;letter-spacing:.7px;text-transform:uppercase;margin-bottom:5px}
+    .suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px}
+    .chip{border:1px solid #31513a;background:#102017;color:#cde5ce;border-radius:99px;padding:8px 11px;font-size:12px;cursor:pointer}
+    .chip:active,.chip:hover{border-color:var(--green);color:var(--green)}
+    .composer{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);background:#0b170f}
+    textarea{flex:1;resize:none;min-height:47px;max-height:120px;border:1px solid #2b4433;border-radius:13px;background:#07110c;color:var(--text);padding:13px;outline:none}
+    textarea:focus{border-color:#83d95b;box-shadow:0 0 0 3px #8cff5a12}
+    textarea::placeholder{color:#789080}
+    .send{border:0;border-radius:13px;background:var(--green);color:#0a170b;font-weight:850;padding:0 19px;cursor:pointer}
+    .send:disabled{opacity:.5;cursor:not-allowed}
+    .note{max-width:760px;width:100%;font-size:11px;color:#829587;line-height:1.5;margin:12px 2px 0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:760px;margin-top:25px}
+    .feature{border:1px solid var(--line);background:#0c1911;border-radius:14px;padding:14px}
+    .feature b{display:block;font-size:13px;margin-bottom:5px}.feature p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+    .dot{color:var(--green);margin-right:6px}
+    footer{padding-top:28px;text-align:center;color:#718576;font-size:11px}
+    @media(max-width:560px){.wrap{padding:14px 12px 20px}header{padding-bottom:17px}.status{font-size:10px;padding:6px 8px}main{padding-top:32px}.hero{margin-bottom:22px}.messages{height:42vh;min-height:230px;padding:14px}.features{grid-template-columns:1fr;gap:8px}.feature{padding:12px}.msg{max-width:94%}.send{padding:0 15px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-label="Voltrox logo">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 7.5 13.1 25h4.2L25.5 7.5h-5.1l-5.1 12.1L10.9 7.5H6Z" fill="#8cff5a"/><path d="M20.8 4.8c-1.3 3.6-1.1 6.3 1.2 8.1 1.4-2.5 1.5-5.1-1.2-8.1Z" fill="#d0ffb6"/></svg>
+      </div>
+      <div><div class="brandname">VOLTROX<span> AI</span></div><div class="tagline">SMART ANSWERS. GREEN TOMORROW.</div></div>
+    </div>
+    <div class="status">● SYSTEM ONLINE</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">A smarter way to explore</div>
+      <h1>Ask better.<br><span>Think greener.</span></h1>
+      <p class="sub">Welcome to Voltrox AI — your space to ask questions, explore ideas and discover practical ways to make tomorrow better.</p>
+    </section>
+    <section class="chat" aria-label="Voltrox AI chat">
+      <div class="chathead"><strong>✦ Voltrox Assistant</strong><span class="mode" id="mode">DEMO MODE</span></div>
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="msg bot"><span class="who">Voltrox AI</span>Hello! I'm Voltrox. Ask me a question, explore an idea, or learn something new. What would you like to know?</div>
+      </div>
+      <div class="suggestions">
+        <button class="chip" data-prompt="Give me 5 simple ways to save energy at home.">🌱 Save energy</button>
+        <button class="chip" data-prompt="Explain artificial intelligence in simple words.">✦ Explain AI</button>
+        <button class="chip" data-prompt="Suggest a creative project for a student.">💡 Project ideas</button>
+      </div>
+      <form class="composer" id="chatForm">
+        <textarea id="prompt" rows="1" placeholder="Message Voltrox AI..." aria-label="Your message"></textarea>
+        <button class="send" id="send" type="submit">Send ↗</button>
+      </form>
+    </section>
+    <p class="note" id="notice">This is the website preview with sample responses. Connect a secure AI backend to enable live AI answers. Never put a private API key in this public website.</p>
+    <section class="features">
+      <div class="feature"><b><span class="dot">✦</span>Smart conversations</b><p>A clean space to ask questions and explore ideas.</p></div>
+      <div class="feature"><b><span class="dot">⌁</span>Eco-minded vision</b><p>Discover practical ideas for a more sustainable future.</p></div>
+      <div class="feature"><b><span class="dot">◈</span>Made for everyone</b><p>Simple, responsive design for phones, tablets and computers.</p></div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Voltrox AI · Smart answers. Green tomorrow.</footer>
+</div>
+<script>
+  // Optional: set this to your own secure backend URL when it is ready.
+  // The backend should accept POST { message: "..." } and return { reply: "..." }.
+  // Do not place an AI provider secret/API key in this public file.
+  const API_URL = "";
+  const messages = document.getElementById("messages");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("prompt");
+  const send = document.getElementById("send");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function addMessage(text, kind) {
+    const node = document.createElement("div");
+    node.className = "msg " + kind;
+    const who = document.createElement("span");
+    who.className = "who";
+    who.textContent = kind === "user" ? "You" : "Voltrox AI";
+    node.appendChild(who);
+    node.appendChild(document.createTextNode(text));
+    messages.appendChild(node);
+    messages.scrollTop = messages.scrollHeight;
+    return node;
+  }
+
+  function demoReply(question) {
+    const q = question.toLowerCase();
+    if (q.includes("energy") || q.includes("electric") || q.includes("save power"))
+      return "Here are five practical ways to save energy:\\n1. Switch off lights and devices when not in use.\\n2. Use daylight whenever possible.\\n3. Choose energy-efficient LED bulbs.\\n4. Keep air conditioners at a sensible temperature and clean their filters.\\n5. Unplug chargers when they are not needed.\\n\\nSmall habits can make a meaningful difference.";
+    if (q.includes("artificial intelligence") || q === "explain ai" || q.includes("what is ai"))
+      return "Artificial intelligence (AI) is technology that helps computers perform tasks that usually require human-like skills, such as understanding language, recognizing patterns and generating ideas. AI can be useful, but its answers should be checked because it can make mistakes.";
+    if (q.includes("project") || q.includes("student"))
+      return "Try a mini sustainability project: create a weekly electricity-use tracker for your home or classroom. Record readings with permission, make a simple chart, and suggest ways to reduce unnecessary usage. Keep it safe and ask an adult before handling electrical equipment.";
+    return "Thanks for your question! This Voltrox preview is currently in demo mode, so it can only provide a few sample responses. To answer general questions with live AI, the site needs to be connected to a secure backend. Your message was not sent to an AI service.";
+  }
+
+  async function replyTo(question, bubble) {
+    if (!API_URL) {
+      await new Promise(resolve => setTimeout(resolve, 450));
+      bubble.querySelector(".who").textContent = "Voltrox AI · DEMO";
+      bubble.appendChild(document.createTextNode(demoReply(question)));
+      messages.scrollTop = messages.scrollHeight;
+      return;
+    }
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({message: question})
+      });
+      if (!response.ok) throw new Error("Request failed");
+      const data = await response.json();
+      bubble.querySelector(".who").textContent = "Voltrox AI";
+      bubble.appendChild(document.createTextNode(data.reply || "I couldn't create a response."));
+    } catch (error) {
+      bubble.querySelector(".who").textContent = "Voltrox AI";
+      bubble.appendChild(document.createTextNode("I couldn't reach the AI service. Please try again later."));
+    }
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  async function submitMessage(value) {
+    const question = value.trim();
+    if (!question) return;
+    addMessage(question, "user");
+    input.value = "";
+    send.disabled = true;
+    const bubble = addMessage("Thinking…", "bot");
+    await replyTo(question, bubble);
+    send.disabled = false;
+    input.focus();
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    submitMessage(input.value);
+  });
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+  document.querySelectorAll(".chip").forEach(button => {
+    button.addEventListener("click", () => submitMessage(button.dataset.prompt));
+  });
+</script>
+</body>
+</html>
